@@ -1,0 +1,75 @@
+$ node pluck_demo.mjs
+Pluck demo run — 2026-12-10T13:14:52.601Z — https://plucklive.com
+== 1. MCP initialize ==
+{
+  "protocolVersion": "2025-06-18",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "serverInfo": {
+    "name": "pluck-mcp",
+    "version": "1.4.0"
+  }
+}
+
+== 2. MCP tools/list ==
+Server returned 23 tools:
+  - extract_url_markdown
+  - detect_store_tech_stack
+  - classify_buyer_intent
+  - audit_seo_geo_meta
+  - verify_email
+  - inspect_domain_intel
+  - inspect_github_repo
+  - extract_reddit_thread
+  - extract_shopify_product
+  - check_tiktok_compliance
+  - score_tiktok_hook
+  - generate_tiktok_script
+  - generate_objection_replies
+  - audit_product_url
+  - ask_product_host
+  - batch_verify_emails
+  - batch_extract_urls
+  - full_store_audit
+  - tiktok_campaign_pack
+  - enrich_company
+  - batch_enrich_companies
+  - scan_store_compliance
+  - list_live_drops
+
+== 3. Free preview: POST /api/tools/score-hook ==
+Hook: "Stop buying bitter matcha — try this instead"
+HTTP 200
+{
+  "score": 1.91,
+  "verdict": "strong",
+  "probabilities": {
+    "0": 0.04861265319824087,
+    "1": 0.23209766071257423,
+    "2": 0.4803514130508312,
+    "3": 0.23893827303835363
+  },
+  "engine": "gemini-decision-1",
+  "latencyMs": 214
+}
+
+$ node pluck_demo.mjs --paid
+Pluck demo run — 2026-12-10T13:15:24.071Z — https://plucklive.com
+== Paid endpoint challenge: GET /api/x402/domain-intel ==
+URL: https://plucklive.com/api/x402/domain-intel?domain=plucklive.com
+HTTP 402 Payment Required
+WWW-Authenticate (Tempo MPP rail): present
+Decoded PAYMENT-REQUIRED header (x402 v2):
+  x402Version : 2
+  scheme      : exact
+  network     : eip155:8453 (Base mainnet)
+  amount      : 2000 atomic units = $0.002 USDC
+  asset       : 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (USDC)
+  payTo       : 0xF6e3166Bf52751813215A0e2BF2f96B6f7DdC228
+
+An x402-aware client (e.g. @x402/fetch) would sign an EIP-3009 USDC
+authorization and retry with a PAYMENT-SIGNATURE header. This demo
+does not pay — it only shows the challenge.
